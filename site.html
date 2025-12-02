@@ -1,59 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript DOM Examples</title>
 </head>
 <body>
 
-<ul>
-    <li>2000</li>
-    <li>2004</li>
-    <li>2021</li>
-    <li>2022</li>
-    <li>2025</li>
-    <li>2031</li>
-</ul>
+<p>1</p>
+<p>2</p>
+<p>3</p>
 
 <script>
-    //Получение всех элементов списка
-    let years = document.querySelectorAll('li');
-    console.log(years);
-
-    //Перебор элементов и вывод их по отдельности
-    for (let year of years) {
-        console.log(year);
+    let elems = document.querySelectorAll('p');
+    for (let elem of elems) {
+        elem.textContent += '!';
     }
-
-    //Вывод текста этих элементов
-    for (let year of years) {
-        console.log(year.textContent);
-    }
-
-    //Функция для расчета суммы цифр числа
-    function sumOfDigits(number) {
-        return String(number).split('').reduce((sum, digit) => sum + Number(digit), 0);
-    }
-
-    //Нахождение годов, сумма цифр которых равна 6, и вывод их
-    for (let year of years) {
-        let yearNumber = +year.textContent;
-        if (sumOfDigits(yearNumber) === 6) {
-            console.log(yearNumber);
-        }
-    }
-
-    //Нахождение суммы этих годов и вывод
-    let totalSum = 0;
-
-    for (let year of years) {
-        let yearNumber = +year.textContent;
-        if (sumOfDigits(yearNumber) === 6) {
-            totalSum += yearNumber;
-        }
-    }
-
-    console.log(totalSum);
 </script>
 
 </body>
