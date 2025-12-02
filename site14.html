@@ -7,20 +7,20 @@
 </head>
 <body>
 
-<input id="inp1" type="number">
-<input id="inp2" type="number">
-<input id="inp3" type="number">
-<button id="btn">click</button>
-<script>
-    let btn = document.querySelector('#btn');
-    let inp1 = document.querySelector('#inp1');
-    let inp2 = document.querySelector('#inp2');
-    let inp3 = document.querySelector('#inp3');
+<p>2</p>
+<p>3</p>
 
-    btn.addEventListener('click', function() {
-        inp3.value = Number(inp1.value) + Number(inp2.value);
+<script>
+    const paragraphs = document.querySelectorAll('p');
+
+    paragraphs.forEach(para => {
+        para.addEventListener('click', () => {
+            const number = +para.textContent;
+            para.textContent = number * number;
+        });
     });
 </script>
+
 
 </body>
 </html>
